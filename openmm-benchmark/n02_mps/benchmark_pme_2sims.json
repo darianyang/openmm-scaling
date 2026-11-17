@@ -1,0 +1,62 @@
+{
+    "benchmarks": [
+        {
+            "test": "pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 1.0,
+            "ensemble": "NPT",
+            "precision": "single",
+            "timestep_in_fs": 4.0,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "single",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 232389,
+            "elapsed_time": 60.378054,
+            "ns_per_day": 1330.1793131656743
+        },
+        {
+            "test": "pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 1.0,
+            "ensemble": "NPT",
+            "precision": "single",
+            "timestep_in_fs": 4.0,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "single",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 233297,
+            "elapsed_time": 60.397617,
+            "ns_per_day": 1334.9441121162115
+        }
+    ],
+    "system": {
+        "hostname": "sbinlabgdpx02fl.unicph.domain",
+        "timestamp": "2026-01-22T13:20:15.319757+00:00",
+        "openmm_version": "8.2.0.dev-5377094",
+        "cpuinfo": "AMD EPYC 9554 64-Core Processor",
+        "cpuarch": "x86_64",
+        "system": "Linux"
+    }
+}

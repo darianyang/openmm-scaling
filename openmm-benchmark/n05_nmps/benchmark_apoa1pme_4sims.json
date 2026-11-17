@@ -1,0 +1,112 @@
+{
+    "benchmarks": [
+        {
+            "test": "apoa1pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 1.0,
+            "ensemble": "NPT",
+            "precision": "single",
+            "timestep_in_fs": 4.0,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "single",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 29904,
+            "elapsed_time": 60.449656,
+            "ns_per_day": 170.96577687720838
+        },
+        {
+            "test": "apoa1pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 1.0,
+            "ensemble": "NPT",
+            "precision": "single",
+            "timestep_in_fs": 4.0,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "single",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 30087,
+            "elapsed_time": 60.75524,
+            "ns_per_day": 171.14683770486297
+        },
+        {
+            "test": "apoa1pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 1.0,
+            "ensemble": "NPT",
+            "precision": "single",
+            "timestep_in_fs": 4.0,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "single",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 30366,
+            "elapsed_time": 60.873253,
+            "ns_per_day": 172.39902720493677
+        },
+        {
+            "test": "apoa1pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 1.0,
+            "ensemble": "NPT",
+            "precision": "single",
+            "timestep_in_fs": 4.0,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "single",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 30404,
+            "elapsed_time": 60.074343,
+            "ns_per_day": 174.9103173712611
+        }
+    ],
+    "system": {
+        "hostname": "sbinlabgdpx05fl.unicph.domain",
+        "timestamp": "2026-03-10T16:03:20.293747+00:00",
+        "openmm_version": "8.2.0.dev-5377094",
+        "cpuinfo": "AMD EPYC 9554 64-Core Processor",
+        "cpuarch": "x86_64",
+        "system": "Linux"
+    }
+}
