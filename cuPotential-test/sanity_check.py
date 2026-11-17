@@ -14,6 +14,7 @@ import nv_openmm_plugin as nv
 
 T = 300 * unit.kelvin
 NSTEPS = int(sys.argv[1]) if len(sys.argv) > 1 else 25000  # 100 ps @ 4 fs
+CUTOFF = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0  # nm
 
 
 def build(test):
@@ -21,7 +22,7 @@ def build(test):
         ff = app.ForceField('amber99sb.xml', 'tip3p.xml'); pdb = app.PDBFile('5dfr_solv-cube_equil.pdb')
     else:
         ff = app.ForceField('amber14/protein.ff14SB.xml', 'amber14/lipid17.xml', 'amber14/tip3p.xml'); pdb = app.PDBFile('apoa1.pdb')
-    system = ff.createSystem(pdb.topology, nonbondedMethod=app.PME, nonbondedCutoff=1.0,
+    system = ff.createSystem(pdb.topology, nonbondedMethod=app.PME, nonbondedCutoff=CUTOFF,
                              constraints=app.HBonds, hydrogenMass=1.5 * unit.amu)
     return system, pdb
 
@@ -46,7 +47,7 @@ def make(system, engine, npt):
 for test in ('pme', 'apoa1pme'):
     system, pdb = build(test)
     mass = sum(system.getParticleMass(i).value_in_unit(unit.dalton) for i in range(system.getNumParticles()))
-    print(f'\n=== {test}: {system.getNumParticles()} atoms ===')
+    print(f'\n=== {test}: {system.getNumParticles()} atoms, cutoff {CUTOFF} nm ===')
     for engine in ('stock', 'cupotential'):
         # single point
         s, integ = make(system, engine, npt=False)

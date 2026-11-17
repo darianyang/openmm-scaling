@@ -1,4 +1,4 @@
-### DHFR (23,558 atoms) — aggregate ns/day (× vs stock, 1 sim, no MPS)
+### DHFR (23,558 atoms), 1.0 nm cutoff — aggregate ns/day (× vs stock, 1 sim)
 
 | sims | Stock OpenMM no MPS | Stock OpenMM MPS | cuPotential no MPS | cuPotential MPS |
 |---:|---:|---:|---:|---:|
@@ -8,7 +8,7 @@
 | 6 | 1462 (0.81×) | 4138 (2.30×) | 5051 (2.80×) | 8849 (4.91×) |
 | 8 | 1494 (0.83×) | 4282 (2.38×) | 3630 (2.02×) * | 8790 (4.88×) |
 
-### ApoA1 (92,224 atoms) — aggregate ns/day (× vs stock, 1 sim, no MPS)
+### ApoA1 (92,224 atoms), 1.0 nm cutoff — aggregate ns/day (× vs stock, 1 sim)
 
 | sims | Stock OpenMM no MPS | Stock OpenMM MPS | cuPotential no MPS | cuPotential MPS |
 |---:|---:|---:|---:|---:|

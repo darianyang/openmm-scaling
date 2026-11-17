@@ -1,0 +1,8 @@
+
+=== pme: 23558 atoms, cutoff 0.9 nm ===
+stock        E0=     -299765.4 kJ/mol | NPT 100 ps: <PE>=     -301800.5  <rho>=1.0232 g/cc  finite=True  (5s)
+cupotential  E0=     -299762.5 kJ/mol | NPT 100 ps: <PE>=     -301825.5  <rho>=1.0243 g/cc  finite=True  (2s)
+
+=== apoa1pme: 92224 atoms, cutoff 0.9 nm ===
+stock        E0=    -1361416.1 kJ/mol | NPT 100 ps: <PE>=    -1039718.0  <rho>=0.7372 g/cc  finite=True  (11s)
+cupotential  E0=    -1361365.4 kJ/mol | NPT 100 ps: <PE>=    -1039414.2  <rho>=0.7343 g/cc  finite=True  (5s)
