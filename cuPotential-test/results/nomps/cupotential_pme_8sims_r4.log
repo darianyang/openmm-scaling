@@ -1,0 +1,66 @@
+[nv-plugin cupo] convolution mesh=35,35,35 support=13,13,13 compact=1 mode=auto
+[nv-plugin cupo] convolution selection potential=compact energy=compact both=compact compact_us=9.006,9.137,13.497 cufft_us=11.827,9.984,15.940 setup_ms=299.574
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:1663: an illegal memory access was encountered
+
+A kernel died on the device (one of cupo's contract checks, or a memory fault). The call above is where it was noticed, at the next CUDA call to sync, and may be OpenMM's or the plugin's rather than the one that failed.
+
+To find the kernel, rerun with a GPU core dump:
+
+    CUDA_ENABLE_COREDUMP_ON_EXCEPTION=1 CUDA_COREDUMP_FILE=/tmp/cupo_%h_%p.nvcudmp python3 <your script>
+    cuda-gdb -batch -ex 'target cudacore /tmp/cupo_<host>_<pid>.nvcudmp' -ex 'info cuda kernels' -ex 'info cuda threads'
+
+'info cuda kernels' names the kernel, 'info cuda threads' the block and thread. There are no locals at -O3, but the thread index usually names the bad element: for cupo's per-atom kernels, the atom.
+
+Or run the script under compute-sanitizer: slower, no setup, and it also names the launch and an offset into the kernel ('+0x...'; the function named with it may be an unrelated math helper).
+
+The released libraries have no source lines. For file and line, report the kernel, the offset and the plugin version.
+
+If the failure is intermittent, make every run fail at the same step first: CUPO_OPENMM_PLUGIN_RNG_SEED=42 CUPO_OPENMM_STOCK_FORCE_DETERMINISTIC_FORCES=1, with no change to the script.
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:1665: an illegal memory access was encountered
+hostname: sbinlabgdpx01fl.unicph.domain
+timestamp: 2026-11-17T09:59:01.033881+00:00
+openmm_version: 8.4.0.dev-4768436
+cpuinfo: AMD EPYC 9554 64-Core Processor
+cpuarch: x86_64
+system: Linux
+
+Test              Precision   Constraints   H mass (amu)   dt (fs)   Ensemble   Platform   ns/day
+Traceback (most recent call last):
+  File "/maps/projects/dynaplix/people/wmd122/openmm-scaling/cuPotential-test/benchmark.py", line 592, in <module>
+    runOneTest(test, args)
+  File "/maps/projects/dynaplix/people/wmd122/openmm-scaling/cuPotential-test/benchmark.py", line 417, in runOneTest
+    elapsed_time = timeIntegration(context, steps, initialSteps)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/maps/projects/dynaplix/people/wmd122/openmm-scaling/cuPotential-test/benchmark.py", line 105, in timeIntegration
+    context.getIntegrator().step(steps)
+  File "/maps/projects/dynaplix/people/wmd122/conda/envs/openmm-cup/lib/python3.12/site-packages/nv_openmm_plugin/nvplugin.py", line 524, in step
+    return _nvplugin.LangevinMiddleIntegrator_step(self, steps)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Exception: Error invoking kernel: CUDA_ERROR_ILLEGAL_ADDRESS (700)
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:265: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:267: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:267: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:267: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:267: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:667: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:669: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:670: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:671: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:672: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:673: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:674: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:675: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:676: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:677: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:678: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:679: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:680: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:693: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:694: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:697: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:698: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:699: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:700: an illegal memory access was encountered
+[nv-plugin cupo] CUDA error plugins/openmm/cpp/platforms/cuda/src/nonbonded/CudaNonbondedKernels.cu:702: an illegal memory access was encountered
+terminate called after throwing an instance of 'OpenMM::OpenMMException'
+  what():  Error deleting array nvBarostatSavedLongForces: CUDA_ERROR_ILLEGAL_ADDRESS (700)

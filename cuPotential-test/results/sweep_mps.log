@@ -1,0 +1,41 @@
+[10:43:29] mps gpu0 stock pme N=1
+[10:44:32] mps gpu0 stock pme N=1 -> 1764.6 agg (1764.6-1764.6 per sim) fail=0
+[10:44:32] mps gpu0 stock pme N=2
+[10:45:38] mps gpu0 stock pme N=2 -> 2691.0 agg (1340.5-1350.5 per sim) fail=0
+[10:45:38] mps gpu0 stock pme N=4
+[10:46:48] mps gpu0 stock pme N=4 -> 3735.9 agg (921.6-960.9 per sim) fail=0
+[10:46:48] mps gpu0 stock pme N=6
+[10:47:58] mps gpu0 stock pme N=6 -> 4138.5 agg (676.1-708.6 per sim) fail=0
+[10:47:58] mps gpu0 stock pme N=8
+[10:49:16] mps gpu0 stock pme N=8 -> 4281.6 agg (510.3-599.5 per sim) fail=0
+[10:49:16] mps gpu0 stock apoa1pme N=1
+[10:50:26] mps gpu0 stock apoa1pme N=1 -> 711.8 agg (711.8-711.8 per sim) fail=0
+[10:50:26] mps gpu0 stock apoa1pme N=2
+[10:51:36] mps gpu0 stock apoa1pme N=2 -> 874.9 agg (436.9-438.0 per sim) fail=0
+[10:51:36] mps gpu0 stock apoa1pme N=4
+[10:52:52] mps gpu0 stock apoa1pme N=4 -> 977.9 agg (237.3-258.2 per sim) fail=0
+[10:52:52] mps gpu0 stock apoa1pme N=6
+[10:54:13] mps gpu0 stock apoa1pme N=6 -> 982.4 agg (154.8-187.9 per sim) fail=0
+[10:54:13] mps gpu0 stock apoa1pme N=8
+[10:55:34] mps gpu0 stock apoa1pme N=8 -> 961.8 agg (114.5-136.8 per sim) fail=0
+[10:55:34] mps gpu0 cupotential pme N=1
+[10:56:40] mps gpu0 cupotential pme N=1 -> 5583.1 agg (5583.1-5583.1 per sim) fail=0
+[10:56:40] mps gpu0 cupotential pme N=2
+[10:57:45] mps gpu0 cupotential pme N=2 -> 7199.8 agg (3571.7-3628.2 per sim) fail=0
+[10:57:45] mps gpu0 cupotential pme N=4
+[10:58:53] mps gpu0 cupotential pme N=4 -> 8254.7 agg (2031.1-2088.6 per sim) fail=0
+[10:58:53] mps gpu0 cupotential pme N=6
+[11:00:00] mps gpu0 cupotential pme N=6 -> 8849.2 agg (1414.2-1513.1 per sim) fail=0
+[11:00:00] mps gpu0 cupotential pme N=8
+[11:01:07] mps gpu0 cupotential pme N=8 -> 8790.3 agg (1082.9-1110.1 per sim) fail=0
+[11:01:07] mps gpu0 cupotential apoa1pme N=1
+[11:02:18] mps gpu0 cupotential apoa1pme N=1 -> 1835.0 agg (1835.0-1835.0 per sim) fail=0
+[11:02:18] mps gpu0 cupotential apoa1pme N=2
+[11:03:29] mps gpu0 cupotential apoa1pme N=2 -> 1951.3 agg (966.5-984.8 per sim) fail=0
+[11:03:29] mps gpu0 cupotential apoa1pme N=4
+[11:04:40] mps gpu0 cupotential apoa1pme N=4 -> 1904.8 agg (467.7-490.7 per sim) fail=0
+[11:04:40] mps gpu0 cupotential apoa1pme N=6
+[11:05:51] mps gpu0 cupotential apoa1pme N=6 -> 1793.2 agg (289.3-308.2 per sim) fail=0
+[11:05:51] mps gpu0 cupotential apoa1pme N=8
+[11:07:04] mps gpu0 cupotential apoa1pme N=8 -> 1779.6 agg (216.8-224.2 per sim) fail=0
+[11:07:04] SWEEP DONE mps

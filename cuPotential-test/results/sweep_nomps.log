@@ -1,0 +1,53 @@
+[10:43:26] nomps gpu1 stock pme N=1
+[10:44:30] nomps gpu1 stock pme N=1 -> 1800.8 agg (1800.8-1800.8 per sim) fail=0
+[10:44:30] nomps gpu1 stock pme N=2
+[10:45:36] nomps gpu1 stock pme N=2 -> 1435.5 agg (711.5-724.0 per sim) fail=0
+[10:45:36] nomps gpu1 stock pme N=4
+[10:46:45] nomps gpu1 stock pme N=4 -> 1464.4 agg (352.4-391.5 per sim) fail=0
+[10:46:45] nomps gpu1 stock pme N=6
+[10:47:56] nomps gpu1 stock pme N=6 -> 1462.4 agg (230.1-278.2 per sim) fail=0
+[10:47:56] nomps gpu1 stock pme N=8
+[10:49:13] nomps gpu1 stock pme N=8 -> 1494.4 agg (169.1-225.2 per sim) fail=0
+[10:49:13] nomps gpu1 stock apoa1pme N=1
+[10:50:23] nomps gpu1 stock apoa1pme N=1 -> 722.9 agg (722.9-722.9 per sim) fail=0
+[10:50:23] nomps gpu1 stock apoa1pme N=2
+[10:51:35] nomps gpu1 stock apoa1pme N=2 -> 669.2 agg (327.2-342.0 per sim) fail=0
+[10:51:35] nomps gpu1 stock apoa1pme N=4
+[10:52:47] nomps gpu1 stock apoa1pme N=4 -> 653.5 agg (159.5-172.0 per sim) fail=0
+[10:52:47] nomps gpu1 stock apoa1pme N=6
+[10:54:01] nomps gpu1 stock apoa1pme N=6 -> 657.5 agg (106.1-116.0 per sim) fail=0
+[10:54:01] nomps gpu1 stock apoa1pme N=8
+[10:55:16] nomps gpu1 stock apoa1pme N=8 -> 659.3 agg (79.4-86.9 per sim) fail=0
+[10:55:16] nomps gpu1 cupotential pme N=1
+[10:56:22] nomps gpu1 cupotential pme N=1 -> 5590.2 agg (5590.2-5590.2 per sim) fail=0
+[10:56:22] nomps gpu1 cupotential pme N=2
+./run_sweep.sh: line 54: 2086404 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+[10:57:07] nomps gpu1 cupotential pme N=2 -> MISSING RESULTS fail=1
+[10:57:07] nomps gpu1 cupotential pme N=4
+./run_sweep.sh: line 54: 2088348 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+./run_sweep.sh: line 54: 2088467 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+[10:57:47] nomps gpu1 cupotential pme N=4 -> MISSING RESULTS fail=1
+[10:57:47] nomps gpu1 cupotential pme N=6
+[10:58:59] nomps gpu1 cupotential pme N=6 -> 5050.7 agg (816.1-940.5 per sim) fail=0
+[10:58:59] nomps gpu1 cupotential pme N=8
+./run_sweep.sh: line 54: 2097880 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+./run_sweep.sh: line 54: 2097926 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+./run_sweep.sh: line 54: 2097995 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+./run_sweep.sh: line 54: 2098184 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+[10:59:50] nomps gpu1 cupotential pme N=8 -> MISSING RESULTS fail=1
+[10:59:50] nomps gpu1 cupotential apoa1pme N=1
+[11:01:01] nomps gpu1 cupotential apoa1pme N=1 -> 1852.1 agg (1852.1-1852.1 per sim) fail=0
+[11:01:01] nomps gpu1 cupotential apoa1pme N=2
+./run_sweep.sh: line 54: 2105925 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+[11:01:51] nomps gpu1 cupotential apoa1pme N=2 -> MISSING RESULTS fail=1
+[11:01:51] nomps gpu1 cupotential apoa1pme N=4
+./run_sweep.sh: line 54: 2107547 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+./run_sweep.sh: line 54: 2107726 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+[11:02:43] nomps gpu1 cupotential apoa1pme N=4 -> MISSING RESULTS fail=1
+[11:02:43] nomps gpu1 cupotential apoa1pme N=6
+[11:03:57] nomps gpu1 cupotential apoa1pme N=6 -> 1666.0 agg (272.4-286.5 per sim) fail=0
+[11:03:57] nomps gpu1 cupotential apoa1pme N=8
+./run_sweep.sh: line 54: 2115135 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+./run_sweep.sh: line 54: 2115792 Aborted                 numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff=1.0 --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --engine="$ENGINE" > "$f.log" 2>&1
+[11:05:00] nomps gpu1 cupotential apoa1pme N=8 -> MISSING RESULTS fail=1
+[11:05:00] SWEEP DONE nomps

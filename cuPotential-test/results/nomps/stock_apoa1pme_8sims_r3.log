@@ -1,0 +1,9 @@
+hostname: sbinlabgdpx01fl.unicph.domain
+timestamp: 2026-11-17T09:54:02.431945+00:00
+openmm_version: 8.4.0.dev-4768436
+cpuinfo: AMD EPYC 9554 64-Core Processor
+cpuarch: x86_64
+system: Linux
+
+Test              Precision   Constraints   H mass (amu)   dt (fs)   Ensemble   Platform   ns/day
+apoa1pme          single      HBonds        1.5            4         NPT        CUDA       86.9321

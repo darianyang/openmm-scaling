@@ -1,0 +1,11 @@
+{
+    "benchmarks": [],
+    "system": {
+        "hostname": "sbinlabgdpx01fl.unicph.domain",
+        "timestamp": "2026-11-17T09:59:00.596231+00:00",
+        "openmm_version": "8.4.0.dev-4768436",
+        "cpuinfo": "AMD EPYC 9554 64-Core Processor",
+        "cpuarch": "x86_64",
+        "system": "Linux"
+    }
+}

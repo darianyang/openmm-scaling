@@ -1,0 +1,11 @@
+[nv-plugin cupo] convolution mesh=35,35,35 support=13,13,13 compact=1 mode=auto
+[nv-plugin cupo] convolution selection potential=compact energy=compact both=compact compact_us=9.017,9.119,13.443 cufft_us=11.886,9.974,15.936 setup_ms=122.131
+hostname: sbinlabgdpx01fl.unicph.domain
+timestamp: 2026-11-17T09:55:17.390229+00:00
+openmm_version: 8.4.0.dev-4768436
+cpuinfo: AMD EPYC 9554 64-Core Processor
+cpuarch: x86_64
+system: Linux
+
+Test              Precision   Constraints   H mass (amu)   dt (fs)   Ensemble   Platform   ns/day
+pme               single      HBonds        1.5            4         NPT        CUDA       5590.24

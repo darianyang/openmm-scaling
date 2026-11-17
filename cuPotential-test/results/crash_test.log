@@ -1,0 +1,11 @@
+./crash_test.sh: line 26: 2124060 Aborted                 env "$@" numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test=pme --seconds="$SECS" --pme-cutoff=1.0 --device=0 --ensemble="$ens" --bond-constraints=hbonds --style=table --engine="$engine" > "$OUT/${name}_t${t}_r${i}.log" 2>&1
+./crash_test.sh: line 26: 2124240 Aborted                 env "$@" numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test=pme --seconds="$SECS" --pme-cutoff=1.0 --device=0 --ensemble="$ens" --bond-constraints=hbonds --style=table --engine="$engine" > "$OUT/${name}_t${t}_r${i}.log" 2>&1
+./crash_test.sh: line 26: 2129874 Aborted                 env "$@" numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test=pme --seconds="$SECS" --pme-cutoff=1.0 --device=0 --ensemble="$ens" --bond-constraints=hbonds --style=table --engine="$engine" > "$OUT/${name}_t${t}_r${i}.log" 2>&1
+[11:06:34] variant=default_npt N=4 trials=3 -> died 3 / 12 processes
+[11:07:54] variant=nograph_npt N=4 trials=3 -> died 0 / 12 processes
+./crash_test.sh: line 26: 2139591 Segmentation fault      env "$@" numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test=pme --seconds="$SECS" --pme-cutoff=1.0 --device=0 --ensemble="$ens" --bond-constraints=hbonds --style=table --engine="$engine" > "$OUT/${name}_t${t}_r${i}.log" 2>&1
+./crash_test.sh: line 26: 2139663 Segmentation fault      env "$@" numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test=pme --seconds="$SECS" --pme-cutoff=1.0 --device=0 --ensemble="$ens" --bond-constraints=hbonds --style=table --engine="$engine" > "$OUT/${name}_t${t}_r${i}.log" 2>&1
+./crash_test.sh: line 26: 2141554 Segmentation fault      env "$@" numactl --cpunodebind="$NUMA" --membind="$NUMA" ./cup_exec.sh python benchmark.py --platform=CUDA --test=pme --seconds="$SECS" --pme-cutoff=1.0 --device=0 --ensemble="$ens" --bond-constraints=hbonds --style=table --engine="$engine" > "$OUT/${name}_t${t}_r${i}.log" 2>&1
+[11:09:09] variant=default_nvt N=4 trials=3 -> died 3 / 12 processes
+[11:10:28] variant=stock_npt N=4 trials=3 -> died 0 / 12 processes
+[11:10:28] CRASH TEST DONE

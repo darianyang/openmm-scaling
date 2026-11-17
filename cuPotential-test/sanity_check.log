@@ -1,0 +1,8 @@
+
+=== pme: 23558 atoms ===
+stock        E0=     -299782.4 kJ/mol | NPT 100 ps: <PE>=     -301770.7  <rho>=1.0200 g/cc  finite=True  (5s)
+cupotential  E0=     -299783.0 kJ/mol | NPT 100 ps: <PE>=     -301722.8  <rho>=1.0232 g/cc  finite=True  (2s)
+
+=== apoa1pme: 92224 atoms ===
+stock        E0=    -1362152.1 kJ/mol | NPT 100 ps: <PE>=    -1041958.5  <rho>=0.7323 g/cc  finite=True  (12s)
+cupotential  E0=    -1362187.9 kJ/mol | NPT 100 ps: <PE>=    -1041582.4  <rho>=0.7369 g/cc  finite=True  (6s)
