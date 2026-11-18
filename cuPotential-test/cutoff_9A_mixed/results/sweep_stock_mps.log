@@ -1,0 +1,21 @@
+[15:56:14] mps gpu1 stock pme cutoff=0.9 precision=mixed N=1
+[15:57:18] mps gpu1 stock pme N=1 -> 1632.8 agg (1632.8-1632.8 per sim) fail=0
+[15:57:18] mps gpu1 stock pme cutoff=0.9 precision=mixed N=2
+[15:58:23] mps gpu1 stock pme N=2 -> 2515.9 agg (1257.4-1258.5 per sim) fail=0
+[15:58:23] mps gpu1 stock pme cutoff=0.9 precision=mixed N=4
+[15:59:29] mps gpu1 stock pme N=4 -> 3596.6 agg (894.8-901.8 per sim) fail=0
+[15:59:29] mps gpu1 stock pme cutoff=0.9 precision=mixed N=6
+[16:00:40] mps gpu1 stock pme N=6 -> 4114.1 agg (672.0-706.3 per sim) fail=0
+[16:00:40] mps gpu1 stock pme cutoff=0.9 precision=mixed N=8
+[16:02:00] mps gpu1 stock pme N=8 -> 4378.1 agg (525.8-603.6 per sim) fail=0
+[16:02:00] mps gpu1 stock apoa1pme cutoff=0.9 precision=mixed N=1
+[16:03:09] mps gpu1 stock apoa1pme N=1 -> 651.6 agg (651.6-651.6 per sim) fail=0
+[16:03:09] mps gpu1 stock apoa1pme cutoff=0.9 precision=mixed N=2
+[16:04:20] mps gpu1 stock apoa1pme N=2 -> 810.6 agg (404.2-406.4 per sim) fail=0
+[16:04:20] mps gpu1 stock apoa1pme cutoff=0.9 precision=mixed N=4
+[16:05:32] mps gpu1 stock apoa1pme N=4 -> 937.4 agg (232.4-236.2 per sim) fail=0
+[16:05:32] mps gpu1 stock apoa1pme cutoff=0.9 precision=mixed N=6
+[16:06:54] mps gpu1 stock apoa1pme N=6 -> 957.2 agg (151.7-178.6 per sim) fail=0
+[16:06:54] mps gpu1 stock apoa1pme cutoff=0.9 precision=mixed N=8
+[16:08:16] mps gpu1 stock apoa1pme N=8 -> 949.2 agg (112.0-133.0 per sim) fail=0
+[16:08:16] SWEEP DONE mps

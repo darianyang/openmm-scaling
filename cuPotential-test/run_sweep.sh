@@ -15,6 +15,7 @@ MODE=$1; GPU=$2; NUMA=$3
 NSIMS_LIST=${4:-"1 2 4 6 8"}
 SECONDS_PER_RUN=${SECONDS_PER_RUN:-60}
 CUTOFF=${CUTOFF:-1.0}   # PME direct-space cutoff, nm
+PRECISION=${PRECISION:-single}   # single | mixed
 TESTS=${TESTS:-"pme apoa1pme"}
 ENGINES=${ENGINES:-"stock cupotential"}
 OUT=${OUT_DIR:-results/$MODE}
@@ -39,7 +40,7 @@ fi
 for ENGINE in $ENGINES; do
   for TEST in $TESTS; do
     for N in $NSIMS_LIST; do
-      echo "[$(date +%T)] $MODE gpu$GPU $ENGINE $TEST cutoff=$CUTOFF N=$N"
+      echo "[$(date +%T)] $MODE gpu$GPU $ENGINE $TEST cutoff=$CUTOFF precision=$PRECISION N=$N"
       if [ "$MODE" = mps ]; then
           export CUDA_MPS_ACTIVE_THREAD_PERCENTAGE=$(( 200 / N > 100 ? 100 : 200 / N ))
       fi
@@ -48,7 +49,7 @@ for ENGINE in $ENGINES; do
           f=$OUT/${ENGINE}_${TEST}_${N}sims_r${i}
           numactl --cpunodebind="$NUMA" --membind="$NUMA" \
             ./cup_exec.sh python benchmark.py --platform=CUDA --test="$TEST" \
-              --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff="$CUTOFF" \
+              --seconds="$SECONDS_PER_RUN" --outfile="$f.json" --pme-cutoff="$CUTOFF" --precision="$PRECISION" \
               --device=0 --ensemble=NPT --bond-constraints=hbonds --style=table --verbose \
               --engine="$ENGINE" > "$f.log" 2>&1 &
           pids+=($!)

@@ -1,0 +1,21 @@
+[15:56:14] mps gpu0 cupotential pme cutoff=0.9 precision=mixed N=1
+[15:57:19] mps gpu0 cupotential pme N=1 -> 5667.9 agg (5667.9-5667.9 per sim) fail=0
+[15:57:19] mps gpu0 cupotential pme cutoff=0.9 precision=mixed N=2
+[15:58:24] mps gpu0 cupotential pme N=2 -> 7301.9 agg (3649.5-3652.4 per sim) fail=0
+[15:58:24] mps gpu0 cupotential pme cutoff=0.9 precision=mixed N=4
+[15:59:30] mps gpu0 cupotential pme N=4 -> 9381.0 agg (2329.6-2352.3 per sim) fail=0
+[15:59:30] mps gpu0 cupotential pme cutoff=0.9 precision=mixed N=6
+[16:00:39] mps gpu0 cupotential pme N=6 -> 9888.7 agg (1619.9-1720.0 per sim) fail=0
+[16:00:39] mps gpu0 cupotential pme cutoff=0.9 precision=mixed N=8
+[16:01:48] mps gpu0 cupotential pme N=8 -> 9734.6 agg (1204.1-1256.8 per sim) fail=0
+[16:01:49] mps gpu0 cupotential apoa1pme cutoff=0.9 precision=mixed N=1
+[16:02:57] mps gpu0 cupotential apoa1pme N=1 -> 2014.6 agg (2014.6-2014.6 per sim) fail=0
+[16:02:57] mps gpu0 cupotential apoa1pme cutoff=0.9 precision=mixed N=2
+[16:04:10] mps gpu0 cupotential apoa1pme N=2 -> 2059.5 agg (1027.0-1032.5 per sim) fail=0
+[16:04:10] mps gpu0 cupotential apoa1pme cutoff=0.9 precision=mixed N=4
+[16:05:23] mps gpu0 cupotential apoa1pme N=4 -> 2040.5 agg (501.8-513.9 per sim) fail=0
+[16:05:23] mps gpu0 cupotential apoa1pme cutoff=0.9 precision=mixed N=6
+[16:06:36] mps gpu0 cupotential apoa1pme N=6 -> 1965.0 agg (317.6-331.0 per sim) fail=0
+[16:06:36] mps gpu0 cupotential apoa1pme cutoff=0.9 precision=mixed N=8
+[16:07:49] mps gpu0 cupotential apoa1pme N=8 -> 1905.7 agg (229.8-241.5 per sim) fail=0
+[16:07:49] SWEEP DONE mps

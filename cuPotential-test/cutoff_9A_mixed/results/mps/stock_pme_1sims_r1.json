@@ -1,0 +1,39 @@
+{
+    "benchmarks": [
+        {
+            "test": "pme",
+            "constraints": "HBonds",
+            "hydrogen_mass": "1.5",
+            "cutoff": 0.9,
+            "ensemble": "NPT",
+            "precision": "mixed",
+            "timestep_in_fs": 4.0,
+            "engine": "stock",
+            "num_atoms": 23558,
+            "platform": "CUDA",
+            "platform_properties": {
+                "DeviceIndex": "0",
+                "DeviceName": "NVIDIA L40S",
+                "UseBlockingSync": "false",
+                "Precision": "mixed",
+                "UseCpuPme": "false",
+                "CudaCompiler": "",
+                "TempDirectory": "/tmp",
+                "CudaHostCompiler": "",
+                "DisablePmeStream": "false",
+                "DeterministicForces": "false"
+            },
+            "steps": 281519,
+            "elapsed_time": 59.586094,
+            "ns_per_day": 1632.8132936520385
+        }
+    ],
+    "system": {
+        "hostname": "sbinlabgdpx01fl.unicph.domain",
+        "timestamp": "2026-11-18T14:56:14.994388+00:00",
+        "openmm_version": "8.4.0.dev-4768436",
+        "cpuinfo": "AMD EPYC 9554 64-Core Processor",
+        "cpuarch": "x86_64",
+        "system": "Linux"
+    }
+}

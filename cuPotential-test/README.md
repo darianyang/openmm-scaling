@@ -48,6 +48,8 @@ DHFR / ApoA1, vs 1801 / 723 here, so the container and compat layer cost nothing
 * `crash_test.sh`: repeats the no-MPS multi-process crash (see below).
 * `cutoff_9A/`: the same sweep at a 0.9 nm cutoff, MPS only. cuPotential gets +27–32%;
   best is DHFR at 11.7 µs/day per L40S. See `cutoff_9A/README.md`.
+* `cutoff_9A_mixed/`: the 0.9 nm sweep in mixed precision. See `cutoff_9A_mixed/README.md`.
+* `run_openmm_cup.sh`: run your own OpenMM + cuPotential script in the container. See the script header.
 
 Note: under MPS, clients index GPUs relative to the daemon's visible set, so `run_sweep.sh`
 sets `CUDA_VISIBLE_DEVICES=0` for clients after starting a daemon on GPU `<gpu>`. This only

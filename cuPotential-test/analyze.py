@@ -5,6 +5,7 @@ Outputs: <dir>/results/summary.{csv,md}, <dir>/cupotential_mps_benchmark.{pdf,pn
 
   python analyze.py                                   # 1.0 nm sweep in this dir
   python analyze.py --dir cutoff_9A --cutoff 0.9 --ref-dir . --ref-cutoff 1.0
+  python analyze.py --dir cutoff_9A_mixed --cutoff 0.9 --precision mixed --ref-dir cutoff_9A --ref-cutoff 0.9
 """
 import argparse, glob, json, os, re
 from collections import defaultdict
@@ -17,7 +18,12 @@ ap.add_argument('--dir', default=os.path.dirname(os.path.abspath(__file__)), hel
 ap.add_argument('--cutoff', default='1.0', help='PME cutoff (nm) of this sweep, for labels')
 ap.add_argument('--ref-dir', default=None, help='optional second sweep dir: its MPS curves are overlaid dotted')
 ap.add_argument('--ref-cutoff', default='1.0', help='PME cutoff (nm) of the --ref-dir sweep, for labels')
+ap.add_argument('--precision', default='single', help='precision of this sweep, for labels')
+ap.add_argument('--ref-precision', default='single', help='precision of the --ref-dir sweep, for labels')
 args = ap.parse_args()
+# legend tag for each sweep: cutoff, plus precision when the two sweeps differ in it
+TAG = f'{args.cutoff} nm' + (f', {args.precision}' if args.precision != args.ref_precision else '')
+REF_TAG = f'{args.ref_cutoff} nm' + (f', {args.ref_precision}' if args.precision != args.ref_precision else '')
 HERE = os.path.abspath(args.dir)
 RES = os.path.join(HERE, 'results')
 TESTS = {'pme': 'DHFR (23,558 atoms)', 'apoa1pme': 'ApoA1 (92,224 atoms)'}
@@ -72,7 +78,7 @@ for test, title in TESTS.items():
     ns = sorted({r['nsims'] for r in rows if r['test'] == test})
     if not ns:
         continue
-    md.append(f'### {title}, {args.cutoff} nm cutoff — aggregate ns/day (× vs stock, 1 sim)\n')
+    md.append(f'### {title}, {args.cutoff} nm cutoff, {args.precision} precision — aggregate ns/day (× vs stock, 1 sim)\n')
     cols = [(e, m) for e in ENGINES for m in MODES if (m, e, test) in data]
     md.append('| sims | ' + ' | '.join(f'{ENGINES[e]} {MODES[m]}' for e, m in cols) + ' |')
     md.append('|---:|' + '---:|' * len(cols))
@@ -111,7 +117,7 @@ for ax, (test, title) in zip(axes, TESTS.items()):
                 ns = sorted(byN)
                 ax.plot(ns, [sum(byN[n]) if len(byN[n]) == n else float('nan') for n in ns],
                         color=COLOR[eng], lw=1.5, ls=':', marker='o', ms=5, alpha=0.55,
-                        label=f'{ENGINES[eng]}, MPS, {args.ref_cutoff} nm')
+                        label=f'{ENGINES[eng]}, MPS, {REF_TAG}')
     ax.set_title(title, fontsize=12)
     ax.set_xlabel('Concurrent simulations on one L40S')
     ax.set_ylabel('Aggregate throughput (ns/day)')
@@ -126,9 +132,9 @@ crash_key = 'crashed run (sum of survivors only)'
 if crash_key in uniq:
     uniq[crash_key] = uniq.pop(crash_key)  # move to end of legend
 if refdata:  # label this sweep's lines with its cutoff too
-    uniq = {(k if 'crashed' in k or ' nm' in k else f'{k}, {args.cutoff} nm'): v for k, v in uniq.items()}
+    uniq = {(k if 'crashed' in k or ' nm' in k else f'{k}, {TAG}'): v for k, v in uniq.items()}
 fig.legend(uniq.values(), uniq.keys(), frameon=False, loc='lower center', ncol=min(len(uniq), 5), fontsize=9)
-fig.suptitle(f'cuPotential × MPS on one L40S — OpenMM 8.4, NPT, PME {args.cutoff} nm, HMR 4 fs, single precision', fontsize=11)
+fig.suptitle(f'cuPotential × MPS on one L40S — OpenMM 8.4, NPT, PME {args.cutoff} nm, HMR 4 fs, {args.precision} precision', fontsize=11)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 for ext in ('pdf', 'png'):
     fig.savefig(os.path.join(HERE, f'cupotential_mps_benchmark.{ext}'), dpi=150)
