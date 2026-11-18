@@ -1,5 +1,5 @@
 #!/bin/bash
-# run_openmm_cup.sh: run a command with OpenMM 8.4 + NVIDIA cuPotential on this cluster.
+# run_openmm_cup.sh: run a command with OpenMM 8.4 + NVIDIA cuPotential on PANUM
 #
 #   run_openmm_cup.sh python my_sim.py [args...]
 #   CUDA_VISIBLE_DEVICES=1 run_openmm_cup.sh python my_sim.py
@@ -7,6 +7,16 @@
 # No conda activation needed. This runs the command with the shared `openmm-cup` env
 # (`import nv_openmm_plugin as nv`) inside a thin CUDA 13.4 container, because the
 # plugin needs glibc 2.38 and a newer CUDA driver than the RHEL 8 hosts have.
+#
+# If you want to use your own conda env, set CUP_ENV to its prefix.
+# To set up the env you need:  
+# OpenMM 8.4.0 (conda-forge, CUDA 13 build) + 
+# nv-openmm-plugin 0.3.5 from the release's conda channel (sha256 checked against the release SHA256SUMS).
+# You could run the following for example:
+# curl -fL https://github.com/NVIDIA/cuPotential/releases/download/v0.3.5/nv-openmm-plugin-conda-channel-0.3.5.tar.gz | tar -xz
+# CONDA_OVERRIDE_CUDA=13.4 conda create -n openmm-cup --override-channels \
+#     -c file://$PWD/nv-openmm-plugin-conda-channel-0.3.5 -c conda-forge \
+#     python=3.12 openmm=8.4.0 cuda-version=13.4 nv-openmm-plugin=0.3.5 numpy matplotlib
 #
 # MPS (needed for 2+ cuPotential sims on one GPU; without it they crash intermittently):
 # start the daemon THROUGH this script, so it uses the same CUDA driver as the sims,
