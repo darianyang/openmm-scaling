@@ -18,6 +18,11 @@
 #     -c file://$PWD/nv-openmm-plugin-conda-channel-0.3.5 -c conda-forge \
 #     python=3.12 openmm=8.4.0 cuda-version=13.4 nv-openmm-plugin=0.3.5 numpy matplotlib
 #
+# The container is also shared. If you can't read it, make your own copy (~190 MB)
+# and set CUP_SIF to its absolute path:
+# module load singularity/3.8.7
+# singularity pull cuda-13.4.3-base.sif docker://nvcr.io/nvidia/cuda:13.4.3-base-ubuntu24.04
+#
 # MPS (needed for 2+ cuPotential sims on one GPU; without it they crash intermittently):
 # start the daemon THROUGH this script, so it uses the same CUDA driver as the sims,
 # and with all GPUs visible, so each sim can pick its GPU with CUDA_VISIBLE_DEVICES.
@@ -32,16 +37,17 @@
 #
 # Settings (environment variables):
 #   CUP_ENV=/path/env    another conda env, e.g. your clone with extra packages
+#   CUP_SIF=/path/x.sif  another container image, e.g. your own pull (see above)
 #   CUP_BIND=/a,/b       extra dirs to mount; /maps, /projects, /tmp, $HOME and the
 #                        current dir are always visible
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
-SIF="${CUP_SIF:-$HERE/container/cuda-13.4.3-base.sif}"
+SIF="${CUP_SIF:-/maps/projects/dynaplix/people/wmd122/openmm-scaling/cuPotential-test/container/cuda-13.4.3-base.sif}"
 ENV_PREFIX="${CUP_ENV:-/maps/projects/dynaplix/people/wmd122/conda/envs/openmm-cup}"
 
 [ $# -gt 0 ] || { sed -n '2,/^set -euo/p' "$HERE/$(basename "$0")" | sed '$d; s/^# \{0,1\}//'; exit 1; }
-[ -f "$SIF" ]                   || { echo "run_openmm_cup: container not found: $SIF" >&2; exit 1; }
+[ -r "$SIF" ]                   || { echo "run_openmm_cup: container not found or not readable: $SIF (see CUP_SIF in the header)" >&2; exit 1; }
 [ -x "$ENV_PREFIX/bin/python" ] || { echo "run_openmm_cup: conda env not found: $ENV_PREFIX" >&2; exit 1; }
 
 source /usr/share/Modules/init/bash
